@@ -5,8 +5,9 @@ import pdfFonts from '@/assets/fonts/th-sarabun' // must export { pdfMake: { vfs
 import { ref } from 'vue'
 import { DocDef } from './docdef'
 import Swal from 'sweetalert2'
+import { province, eduLevel } from './formSelect'
 ;(pdfMake as any).vfs = pdfFonts
-
+// จังหวัดต้องเริ่มก่อน
 const form = ref()
 
 pdfMake.fonts = {
@@ -88,6 +89,7 @@ const nationalIdRule = (v: string) => /^[0-9]{13}$/.test(v) || 'เลขบั�
 const phoneRule = (v: string) => /^[0-9]{9,10}$/.test(v) || 'เบอร์โทรต้องมี 9-10 หลัก'
 const ageRule = (v: string) => {
   const n = Number(v)
+
   return (n >= 5 && n <= 100) || 'อายุไม่ถูกต้อง'
 }
 const gradeRule = (v: string) => {
@@ -186,8 +188,9 @@ async function downloadPDF() {
               />
             </v-col>
             <v-col cols="12" md="4">
-              <v-text-field
+              <v-select
                 v-model="user.education.level"
+                :items="eduLevel"
                 label="ระดับชั้นที่เรียน"
                 :rules="[required]"
               />
@@ -229,7 +232,15 @@ async function downloadPDF() {
               <v-text-field v-model="user.address.district" label="อำเภอ/เขต" :rules="[required]" />
             </v-col>
             <v-col cols="12" md="3">
-              <v-text-field v-model="user.address.province" label="จังหวัด" :rules="[required]" />
+              <v-autocomplete
+                :items="province"
+                v-model="user.address.province"
+                item-title="name"
+                item-value="id"
+                label="จังหวัด"
+                :rules="[required]"
+                return-object
+              />
             </v-col>
             <v-col cols="12" md="3">
               <v-text-field
@@ -282,10 +293,14 @@ async function downloadPDF() {
               />
             </v-col>
             <v-col cols="12" md="3">
-              <v-text-field
+              <v-autocomplete
                 v-model="recipient.address.province"
+                :items="province"
+                item-title="name"
+                item-value="id"
                 label="จังหวัด"
                 :rules="[required]"
+                return-object
               />
             </v-col>
             <v-col cols="12" md="3">
@@ -375,10 +390,14 @@ async function downloadPDF() {
               />
             </v-col>
             <v-col cols="12" md="3">
-              <v-text-field
+              <v-autocomplete
                 v-model="parent.affiliation.province"
                 label="จังหวัด"
+                :items="province"
+                item-title="name"
+                item-value="id"
                 :rules="[required]"
+                return-object
               />
             </v-col>
             <v-col cols="12" md="3">

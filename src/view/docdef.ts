@@ -37,7 +37,7 @@ export function DocDef(user: any, parent: any, recipient: any) {
 
   return {
     pageSize: 'A4',
-    pageMargins: [marginSize, marginSize, marginSize, marginSize],
+    pageMargins: [15, 30, 15, 15],
     defaultStyle: {
       font: 'THSarabunIT9',
       fontSize: 16,
@@ -358,7 +358,7 @@ export function DocDef(user: any, parent: any, recipient: any) {
       },
       {
         text: [
-          '\n\n\nลายมือชื่อ ............................................ ผู้สมัคร\n',
+          `\n\n\nลายมือชื่อ ${'.'.repeat(20)} ผู้สมัคร\n`,
           `(${user.gender}${user.firstName} ${user.lastName})\n\n`,
         ],
         alignment: 'center',
@@ -366,7 +366,7 @@ export function DocDef(user: any, parent: any, recipient: any) {
       },
       {
         text: [
-          'ลายมือชื่อ ................................................ เจ้าหน้าที่ผู้รับคำขอ\n',
+          `ลายมือชื่อ ${'.'.repeat(20)} เจ้าหน้าที่ผู้รับคำขอ\n`,
           '(นางสาวเจ้าหน้าที่ ทดสอบ)\n',
           'เจ้าหน้าที่อำเภอ',
         ],
